@@ -43,7 +43,7 @@ const WeekContent: React.FC<WeekContentProps> = ({ content, completedSections, o
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6">
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center mb-4">
@@ -74,7 +74,7 @@ const WeekContent: React.FC<WeekContentProps> = ({ content, completedSections, o
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
         {/* Sidebar Navigation */}
         <div className="lg:col-span-1">
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sticky top-24">
@@ -130,46 +130,48 @@ const WeekContent: React.FC<WeekContentProps> = ({ content, completedSections, o
                 ))}
               </div>
               
-              <div className="flex justify-between items-center mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-                <button
-                  onClick={() => setCurrentSection(Math.max(0, currentSection - 1))}
-                  disabled={currentSection === 0}
-                  className={`flex items-center px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
-                    currentSection === 0
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
-                      : 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800'
-                  }`}
-                >
-                  ← Previous
-                </button>
+              <div className="flex flex-col sm:flex-row justify-between items-center gap-3 mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-700">
+                <div className="w-full sm:w-auto flex justify-between sm:justify-start gap-3">
+                  <button
+                    onClick={() => setCurrentSection(Math.max(0, currentSection - 1))}
+                    disabled={currentSection === 0}
+                    className={`flex-1 sm:flex-none flex items-center justify-center sm:justify-start px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${
+                      currentSection === 0
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
+                        : 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800'
+                    }`}
+                  >
+                    ← <span className="hidden sm:inline">Previous</span>
+                  </button>
+                  
+                  <button
+                    onClick={() => setCurrentSection(Math.min(content.sections.length - 1, currentSection + 1))}
+                    disabled={currentSection === content.sections.length - 1}
+                    className={`flex-1 sm:flex-none flex items-center justify-center sm:justify-start px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${
+                      currentSection === content.sections.length - 1
+                        ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
+                        : 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800'
+                    }`}
+                  >
+                    <span className="hidden sm:inline">Next</span> <ArrowRight className="ml-0 sm:ml-2 h-4 w-4" />
+                  </button>
+                </div>
                 
                 {!completedSections.has(currentSection) && (
                   <button
                     onClick={() => markSectionComplete(currentSection)}
-                    className="flex items-center px-6 py-3 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-800 transition-all duration-200"
+                    className="w-full sm:w-auto flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-800 transition-all duration-200 text-sm sm:text-base"
                   >
-                    <CheckCircle2 className="h-4 w-4 mr-2" />
-                    Mark Complete
+                    <CheckCircle2 className="h-4 w-4 mr-1 sm:mr-2" />
+                    <span className="whitespace-nowrap">Mark Complete</span>
                   </button>
                 )}
-                
-                <button
-                  onClick={() => setCurrentSection(Math.min(content.sections.length - 1, currentSection + 1))}
-                  disabled={currentSection === content.sections.length - 1}
-                  className={`flex items-center px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
-                    currentSection === content.sections.length - 1
-                      ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
-                      : 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800'
-                  }`}
-                >
-                  Next <ArrowRight className="ml-2 h-4 w-4" />
-                </button>
               </div>
             </div>
           </div>
           
           {/* Key Takeaways */}
-          <div className="mt-8 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl p-8">
+          <div className="mt-6 sm:mt-8 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl p-4 sm:p-6 md:p-8">
             <div className="flex items-center mb-6">
               <Lightbulb className="h-6 w-6 text-purple-600 dark:text-purple-400 mr-3" />
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">Key Takeaways</h3>
@@ -185,7 +187,7 @@ const WeekContent: React.FC<WeekContentProps> = ({ content, completedSections, o
           </div>
           
           {/* Additional Resources */}
-          <div className="mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+          <div className="mt-6 sm:mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 sm:p-6 md:p-8">
             <div className="flex items-center mb-6">
               <BookOpen className="h-6 w-6 text-purple-600 dark:text-purple-400 mr-3" />
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">Additional Resources</h3>
