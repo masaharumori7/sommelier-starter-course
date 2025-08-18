@@ -135,29 +135,38 @@ const WeekContent: React.FC<WeekContentProps> = ({ content, completedSections, o
                   <button
                     onClick={() => setCurrentSection(Math.max(0, currentSection - 1))}
                     disabled={currentSection === 0}
-                    className={`flex-1 sm:flex-none flex items-center justify-center sm:justify-start px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${
+                    className={`flex-1 sm:flex-none flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${
                       currentSection === 0
                         ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
                         : 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800'
                     }`}
                   >
-                    ← <span className="hidden sm:inline">Previous</span>
+                    <ArrowRight className="h-4 w-4 transform rotate-180 mr-0 sm:mr-2" />
+                    <span className="hidden sm:inline">Previous</span>
                   </button>
                   
                   <button
                     onClick={() => setCurrentSection(Math.min(content.sections.length - 1, currentSection + 1))}
                     disabled={currentSection === content.sections.length - 1}
-                    className={`flex-1 sm:flex-none flex items-center justify-center sm:justify-start px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${
+                    className={`flex-1 sm:flex-none flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base ${
                       currentSection === content.sections.length - 1
                         ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
                         : 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800'
                     }`}
                   >
-                    <span className="hidden sm:inline">Next</span> <ArrowRight className="ml-0 sm:ml-2 h-4 w-4" />
+                    <span className="hidden sm:inline">Next</span>
+                    <ArrowRight className="ml-0 sm:ml-2 h-4 w-4" />
                   </button>
                 </div>
                 
-                {!completedSections.has(currentSection) && (
+                {progress === 100 && currentQuiz ? (
+                  <button
+                    onClick={() => setShowQuiz(true)}
+                    className="w-full sm:w-auto flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200 text-sm sm:text-base"
+                  >
+                    <span className="whitespace-nowrap">Take Quiz</span>
+                  </button>
+                ) : !completedSections.has(currentSection) ? (
                   <button
                     onClick={() => markSectionComplete(currentSection)}
                     className="w-full sm:w-auto flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-800 transition-all duration-200 text-sm sm:text-base"
@@ -165,7 +174,7 @@ const WeekContent: React.FC<WeekContentProps> = ({ content, completedSections, o
                     <CheckCircle2 className="h-4 w-4 mr-1 sm:mr-2" />
                     <span className="whitespace-nowrap">Mark Complete</span>
                   </button>
-                )}
+                ) : null}
               </div>
             </div>
           </div>
